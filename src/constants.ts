@@ -4,10 +4,10 @@ export const ADMIN_EMAIL = import.meta.env.VITE_ADMIN_EMAIL || '';
 export const PROMOS = [
   {
     id: "promo-2990",
-    title: "Promo 2 x $2990",
+    title: "Promo 2 x $2800",
     label: "Premium",
-    description: "Lleva 2 pares por solo $2990. (Un par solo: $1690)",
-    price: 2990,
+    description: "Lleva 2 pares por solo $2800. (Un par solo: $1690)",
+    price: 2800,
     individualPrice: 1690,
     banner: "https://i.imgur.com/olI6lxq.jpeg",
     video: "https://res.cloudinary.com/nudnxkcm/video/upload/q_auto/v1796167086/Looping_image_animation_0d61482d.mp4",

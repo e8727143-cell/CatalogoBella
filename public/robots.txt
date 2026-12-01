@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+# El catálogo mayorista tiene precios que no van a buscadores.
+Disallow: /mayorista
+
+Sitemap: https://bellacatalogo.com/sitemap.xml
