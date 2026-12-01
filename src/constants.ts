@@ -10,8 +10,8 @@ export const PROMOS = [
     price: 2990,
     individualPrice: 1690,
     banner: "https://i.imgur.com/olI6lxq.jpeg",
-    video: "/promo-loop.mp4",
-    poster: "/promo-loop.jpg"
+    video: "https://res.cloudinary.com/nudnxkcm/video/upload/q_auto/v1796167086/Looping_image_animation_0d61482d.mp4",
+    poster: "https://res.cloudinary.com/nudnxkcm/video/upload/so_0,q_auto,w_1280/v1796167086/Looping_image_animation_0d61482d.jpg"
   },
   {
     id: "importados",
