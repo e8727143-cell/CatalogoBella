@@ -1,17 +1,20 @@
 export const STORE_NAME = "BELLA";
 export const ADMIN_EMAIL = import.meta.env.VITE_ADMIN_EMAIL || '';
 
+// Diciembre: decoración navideña en toda la página. Poner false el 1 de enero.
+export const CHRISTMAS_MODE = true;
+
 export const PROMOS = [
   {
     id: "promo-2990",
-    title: "Promo 2 x $2800",
+    title: "Promo Navideña 2 x $2800",
     label: "Premium",
     description: "Lleva 2 pares por solo $2800. (Un par solo: $1690)",
     price: 2800,
     individualPrice: 1690,
     banner: "https://i.imgur.com/olI6lxq.jpeg",
-    video: "https://res.cloudinary.com/nudnxkcm/video/upload/q_auto/v1796167086/Looping_image_animation_0d61482d.mp4",
-    poster: "https://res.cloudinary.com/nudnxkcm/video/upload/so_0,q_auto,w_1280/v1796167086/Looping_image_animation_0d61482d.jpg"
+    video: "https://res.cloudinary.com/nudnxkcm/video/upload/q_auto/v1796168699/Looping_Christmas_promotional_an__9ee895c9.mp4",
+    poster: "https://res.cloudinary.com/nudnxkcm/video/upload/so_3,q_auto,w_1280/v1796168699/Looping_Christmas_promotional_an__9ee895c9.jpg"
   },
   {
     id: "importados",

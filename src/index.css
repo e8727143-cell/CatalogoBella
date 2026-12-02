@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:wght@700&family=Great+Vibes&display=swap');
 @import "tailwindcss";
 
 @theme {
@@ -70,4 +70,160 @@
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+/* --- Temporada de Navidad --- */
+@property --xmas-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes xmas-twinkle {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+@keyframes xmas-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+@keyframes xmas-swing {
+  0%, 100% { transform: rotate(-3.2deg); }
+  50% { transform: rotate(3.2deg); }
+}
+@keyframes xmas-sleigh {
+  0% { transform: translateX(-24vw); }
+  72% { transform: translateX(116vw); }
+  100% { transform: translateX(116vw); }
+}
+@keyframes xmas-ring-turn {
+  to { --xmas-angle: 360deg; }
+}
+
+.xmas-script {
+  font-family: 'Great Vibes', 'Playfair Display', cursive;
+  font-weight: 400;
+}
+
+.xmas-bulb {
+  animation: xmas-twinkle 2.4s ease-in-out infinite;
+  box-shadow: 0 0 6px 1px currentColor, 0 0 14px 3px currentColor;
+}
+
+.xmas-float {
+  display: inline-block;
+  animation: xmas-float 3.6s ease-in-out infinite;
+}
+
+.xmas-swing {
+  display: block;
+  animation: xmas-swing 4.6s ease-in-out infinite;
+}
+
+.xmas-sleigh {
+  animation: xmas-sleigh 19s linear infinite;
+  will-change: transform;
+}
+
+/* --- Marcos de diciembre para la foto del calzado --- */
+.marco-copos,
+.marco-esferas {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.marco-copos {
+  border: 2px solid rgba(186, 230, 253, 0.62);
+  box-shadow: inset 0 0 22px rgba(125, 211, 252, 0.3), inset 0 0 4px rgba(224, 242, 254, 0.5);
+}
+.marco-copos::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgba(224, 242, 254, 0.38);
+}
+
+.marco-esferas {
+  border: 2px solid rgba(250, 204, 21, 0.62);
+  box-shadow: inset 0 0 22px rgba(250, 204, 21, 0.24), inset 0 0 4px rgba(254, 240, 138, 0.45);
+}
+.marco-esferas::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgba(254, 240, 138, 0.38);
+}
+
+/* brillo de hielo que cruza la foto */
+.brillo-hielo {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.brillo-hielo::after {
+  content: '';
+  position: absolute;
+  top: -25%;
+  left: 0;
+  width: 34%;
+  height: 150%;
+  background: linear-gradient(90deg, transparent, rgba(224, 242, 254, 0.26), transparent);
+  transform: skewX(-18deg) translateX(-160%);
+  animation: hielo-pasa 5.4s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes hielo-pasa {
+  0% { transform: skewX(-18deg) translateX(-160%); }
+  55%, 100% { transform: skewX(-18deg) translateX(430%); }
+}
+
+.copo {
+  position: absolute;
+  z-index: 6;
+  pointer-events: none;
+  filter: drop-shadow(0 0 5px rgba(186, 230, 253, 0.65));
+}
+.c-si { top: 3px; left: 3px; width: 30px; height: 30px; animation: girar-copo 14s linear infinite; }
+.c-sd { top: 3px; right: 4px; width: 22px; height: 22px; animation: girar-copo 10s linear infinite reverse; }
+.c-id { bottom: 3px; right: 3px; width: 30px; height: 30px; animation: girar-copo 14s linear infinite; }
+.c-ii { bottom: 4px; left: 4px; width: 22px; height: 22px; animation: girar-copo 10s linear infinite reverse; }
+
+@keyframes girar-copo { to { transform: rotate(360deg); } }
+
+.esfera {
+  position: absolute;
+  top: 0;
+  z-index: 6;
+  pointer-events: none;
+  transform-origin: top center;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.5));
+}
+.e-izq { left: 9px; width: 28px; height: 52px; animation: mecer-a 3.2s ease-in-out infinite; }
+.e-der { right: 9px; width: 24px; height: 44px; animation: mecer-b 2.8s ease-in-out infinite; }
+
+@keyframes mecer-a { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+@keyframes mecer-b { 0%, 100% { transform: rotate(4deg); } 50% { transform: rotate(-4deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .brillo-hielo::after,
+  .copo,
+  .esfera {
+    animation: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-bulb,
+  .xmas-float,
+  .xmas-swing,
+  .xmas-sleigh {
+    animation: none !important;
+  }
 }

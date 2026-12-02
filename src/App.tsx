@@ -35,10 +35,12 @@ import {
   PROMOS, 
   FAQ_ITEMS, 
   URUGUAY_DEPARTMENTS,
-  SHIPPING_AGENCIES 
+  SHIPPING_AGENCIES,
+  CHRISTMAS_MODE
 } from './constants';
 import { supabase } from './lib/supabase';
 import { ConsoleButton, DevConsole } from './components/DevConsole';
+import { Snowfall, FairyLights, ChristmasBar, CardSnowflake, ProductFrame, XmasDefs, GarlandDivider, HangingOrnaments, PineFooterRow, ChristmasFooterLine, SantaHat, Holly } from './components/Christmas';
 import { logInfo, logOk, logWarn } from './lib/logger';
 
 // /mayorista abre el mismo catálogo con la lista de precios mayorista
@@ -1130,6 +1132,8 @@ ${IS_WHOLESALE ? '' : `\n💰 *Valor total a pagar:* $${totalValue}\n`}
           </div>
         </header>
 
+        {CHRISTMAS_MODE && !IS_WHOLESALE && <ChristmasBar />}
+
         <main className="flex-grow max-w-5xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8">
           <div className="flex flex-col lg:flex-row gap-12">
             {/* Image Section */}
@@ -1158,6 +1162,14 @@ ${IS_WHOLESALE ? '' : `\n💰 *Valor total a pagar:* $${totalValue}\n`}
                   }}
                   className="aspect-square rounded-[1.5rem] overflow-hidden shadow-2xl border border-border-main bg-brand-pink/15 relative select-none cursor-zoom-in"
                 >
+                  {CHRISTMAS_MODE && !IS_WHOLESALE && <ProductFrame variant="esferas" />}
+                  {CHRISTMAS_MODE && !IS_WHOLESALE && (
+                    <>
+                      <HangingOrnaments side="left" />
+                      <HangingOrnaments side="right" />
+                      <CardSnowflake />
+                    </>
+                  )}
                   <img 
                     src={gallery[slide]?.url || getProductImage(selectedProduct, modalColor)} 
                     alt={selectedProduct.name}
@@ -1694,9 +1706,11 @@ ${IS_WHOLESALE ? '' : `\n💰 *Valor total a pagar:* $${totalValue}\n`}
   return (
     <ErrorBoundary>
       <div className="min-h-screen flex flex-col">
+      {CHRISTMAS_MODE && !IS_WHOLESALE && !isAdminPanel && <Snowfall />}
+      {CHRISTMAS_MODE && !IS_WHOLESALE && <XmasDefs />}
       {/* Header */}
       <header className="sticky top-0 z-50 bg-brand-pink border-b border-border-main">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="relative flex items-center h-16">
             <div className="absolute left-1/2 -translate-x-1/2 flex items-center gap-2">
               <h1 
@@ -1715,12 +1729,15 @@ ${IS_WHOLESALE ? '' : `\n💰 *Valor total a pagar:* $${totalValue}\n`}
                     <span className="font-black uppercase tracking-tight text-base sm:text-2xl">Administra tus productos</span>
                   </span>
                 ) : (
-                  <span className="inline-flex items-center gap-2">
+                  <span className="relative inline-flex items-center gap-2">
                     <img
                       src={IS_WHOLESALE ? LOGO_MAYORISTA_URL : LOGO_URL}
                       alt={IS_WHOLESALE ? `${STORE_NAME} Mayorista` : STORE_NAME}
                       className={cn("w-auto object-contain", IS_WHOLESALE ? "h-10 sm:h-12" : "h-8 sm:h-10")}
                     />
+                    {CHRISTMAS_MODE && !IS_WHOLESALE && (
+                      <SantaHat className="pointer-events-none absolute -right-2.5 -top-1 h-6 w-6 rotate-12 drop-shadow-[0_1px_2px_rgba(0,0,0,0.25)] sm:-right-3 sm:h-7 sm:w-7" />
+                    )}
                   </span>
                 )}
               </h1>
@@ -1750,7 +1767,10 @@ ${IS_WHOLESALE ? '' : `\n💰 *Valor total a pagar:* $${totalValue}\n`}
             </div>
           </div>
         </div>
+        {CHRISTMAS_MODE && !IS_WHOLESALE && <FairyLights />}
       </header>
+
+      {CHRISTMAS_MODE && !IS_WHOLESALE && !isAdminPanel && <ChristmasBar />}
 
       <main className="flex-grow max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8">
         {isAdminPanel && (
@@ -1847,6 +1867,13 @@ ${IS_WHOLESALE ? '' : `\n💰 *Valor total a pagar:* $${totalValue}\n`}
                     </div>
                   )}
 
+                  {CHRISTMAS_MODE && !IS_WHOLESALE && (
+                    <>
+                      <HangingOrnaments side="left" />
+                      <HangingOrnaments side="right" />
+                    </>
+                  )}
+
                   <div className="aspect-video bg-bg-secondary">
                     {promo.video ? (
                       <video
@@ -1883,6 +1910,8 @@ ${IS_WHOLESALE ? '' : `\n💰 *Valor total a pagar:* $${totalValue}\n`}
           </div>
         </section>
         )}
+
+        {CHRISTMAS_MODE && !isAdminPanel && !IS_WHOLESALE && <GarlandDivider />}
 
         <AnimatePresence mode="wait">
           {activeTab === 'catalog' && (
@@ -1988,7 +2017,7 @@ ${IS_WHOLESALE ? '' : `\n💰 *Valor total a pagar:* $${totalValue}\n`}
                   "grid grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-8 rounded-2xl transition-colors duration-500",
                   selectedPromo && "bg-[radial-gradient(circle_at_50%_0%,rgba(212,175,55,0.10),transparent_65%)] p-2 sm:p-3"
                 )}>
-                  {filteredProducts.map((product) => {
+                  {filteredProducts.map((product, index) => {
                     const promoLabel = PROMOS.find(p => p.id === product.promo)?.label;
                     const isPremium = promoLabel === 'Premium';
                     
@@ -2010,6 +2039,7 @@ ${IS_WHOLESALE ? '' : `\n💰 *Valor total a pagar:* $${totalValue}\n`}
                           <span className="pointer-events-none absolute inset-0 z-10 bg-[radial-gradient(ellipse_at_top,rgba(255,215,120,0.22),transparent_65%)]" />
                         )}
                         <div className="aspect-square overflow-hidden relative bg-brand-pink/15">
+                          {CHRISTMAS_MODE && !IS_WHOLESALE && !isAdminPanel && <ProductFrame variant={index % 2 === 0 ? 'copos' : 'esferas'} />}
                           <img 
                             src={(() => {
                               try {
@@ -2029,12 +2059,13 @@ ${IS_WHOLESALE ? '' : `\n💰 *Valor total a pagar:* $${totalValue}\n`}
                         {/* Category Bar */}
                         {!IS_WHOLESALE && (
                         <div className={cn(
-                          "py-1 px-4 text-center text-[10px] font-black uppercase tracking-[0.2em] text-white",
+                          "relative py-1 px-4 text-center text-[10px] font-black uppercase tracking-[0.2em] text-white",
                           isPremium 
                             ? "bg-gradient-to-r from-[#B8860B] via-[#FFD700] to-[#B8860B] text-black shadow-inner" // Gold/Dorado
                             : "bg-gradient-to-r from-[#71706E] via-[#E5E4E2] to-[#71706E] text-black shadow-inner" // Platinum/Silver/Platino
                         )}>
                           {promoLabel}
+                          {CHRISTMAS_MODE && !IS_WHOLESALE && <Holly className="pointer-events-none absolute right-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2" />}
                         </div>
                         )}
 
@@ -2634,6 +2665,8 @@ ${IS_WHOLESALE ? '' : `\n💰 *Valor total a pagar:* $${totalValue}\n`}
             </>
             )}
           </div>
+          {CHRISTMAS_MODE && !IS_WHOLESALE && !isAdminPanel && <PineFooterRow />}
+          {CHRISTMAS_MODE && !IS_WHOLESALE && !isAdminPanel && <ChristmasFooterLine />}
           <div className="relative flex items-center justify-center text-[10px] text-text-secondary uppercase tracking-widest pt-4 border-t border-border-main/50">
             BELLA URUGUAY
             {isAdminPanel && (
